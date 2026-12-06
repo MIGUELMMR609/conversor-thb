@@ -46,6 +46,9 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 .row input{width:100%;font:600 18px Prompt,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .note{font-size:13px;color:var(--mut);margin:8px 0 0}
 .warn{color:#b4400a}
+.siri{background:#1e7b45;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:16px;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.siri svg{flex:none}
+.rate{padding-bottom:24px!important}
 </style>
 </head>
 <body>
@@ -66,6 +69,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
   <div class="row"><div><label for="m">Recargo de tu banco o cajero (%)</label><input id="m" inputmode="decimal" placeholder="0"></div></div>
   <p class="note">Tipo oficial de referencia del BCE (vía frankfurter.dev). Se publica los días laborables; sin conexión se usa el último guardado.</p>
 </div></section>
+<footer class="siri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><span>Si quieres utilizar Atajos, di: <b>"Oye Siri, Convertir"</b></span></footer>
 <script>
 {
 const API='https://api.frankfurter.dev/v1/latest?from=EUR&to=THB';
