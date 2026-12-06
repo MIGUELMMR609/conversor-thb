@@ -37,18 +37,19 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 .clr{border:2px solid var(--sun);border-radius:14px;background:transparent;color:var(--blue);font:600 16px Prompt,sans-serif;padding:0 12px;min-height:56px;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;font:600 15px Prompt,sans-serif;cursor:pointer}
-.rate{max-width:560px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 32px)}
+.rate{max-width:560px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 90px)}
+.rate .card{padding:14px 16px}
 .rate .card{box-shadow:none}
-.rate h2{margin:0 0 8px;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.rate h2 button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;font:600 14px Prompt,sans-serif;min-height:40px;padding:0 12px;cursor:pointer}
-.rv{font-size:26px;font-weight:800}
-.row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
-.row input{width:100%;font:600 18px Prompt,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.rate h2{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rate h2 button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;font:600 13px Prompt,sans-serif;min-height:34px;padding:0 10px;cursor:pointer}
+.rv{font-size:20px;font-weight:800}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:10px;margin-top:10px}
+.row label{margin:0}
+.row input{width:100%;font:600 16px Prompt,sans-serif;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.note{font-size:12px;color:var(--mut);margin:6px 0 0}
 .warn{color:#b4400a}
-.siri{background:#1e7b45;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:16px;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.siri{background:#1e7b45;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:13px;line-height:1.3;padding:8px 12px;border-radius:10px;margin-top:10px}
 .siri svg{flex:none}
-.rate{padding-bottom:24px!important}
 </style>
 </head>
 <body>
@@ -66,10 +67,10 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
   <h2>Tipo de cambio <button id="upd" type="button">Actualizar</button></h2>
   <div class="rv" id="rv">…</div>
   <p class="note" id="rnote">Consultando el tipo del BCE…</p>
-  <div class="row"><div><label for="m">Recargo de tu banco o cajero (%)</label><input id="m" inputmode="decimal" placeholder="0"></div></div>
+  <div class="row"><label for="m">Recargo de tu banco o cajero (%)</label><input id="m" inputmode="decimal" placeholder="0"></div>
   <p class="note">Tipo oficial de referencia del BCE (vía frankfurter.dev). Se publica los días laborables; sin conexión se usa el último guardado.</p>
+  <div class="siri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><span>Si quieres utilizar Atajos, di: <b>"Oye Siri, Convertir"</b></span></div>
 </div></section>
-<footer class="siri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><span>Si quieres utilizar Atajos, di: <b>"Oye Siri, Convertir"</b></span></footer>
 <script>
 {
 const API='https://api.frankfurter.dev/v1/latest?from=EUR&to=THB';
