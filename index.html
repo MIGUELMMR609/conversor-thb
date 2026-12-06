@@ -50,6 +50,13 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 .warn{color:#b4400a}
 .siri{background:#1e7b45;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:13px;line-height:1.3;padding:8px 12px;border-radius:10px;margin-top:10px}
 .siri svg{flex:none}
+button.siri{width:100%;border:0;font-family:inherit;cursor:pointer}
+.ayuda{margin-top:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5}
+.ayuda h3{margin:0 0 8px;font-size:16px}
+.ayuda h4{margin:12px 0 4px;font-size:14px}
+.ayuda ol,.ayuda ul{margin:0;padding-left:20px}
+.ayuda li{margin-bottom:6px}
+.cerrar{display:block;width:100%;margin-top:12px;min-height:44px;border:2px solid var(--sun);border-radius:12px;background:transparent;color:var(--blue);font:700 15px Prompt,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -69,7 +76,24 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
   <p class="note" id="rnote">Consultando el tipo del BCE…</p>
   <div class="row"><label for="m">Recargo de tu banco o cajero (%)</label><input id="m" inputmode="decimal" placeholder="0"></div>
   <p class="note">Tipo oficial de referencia del BCE (vía frankfurter.dev). Se publica los días laborables; sin conexión se usa el último guardado.</p>
-  <div class="siri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><span>Si quieres utilizar Atajos, di: <b>"Oye Siri, Convertir"</b></span></div>
+  <button type="button" class="siri" id="siriBtn" aria-expanded="false" aria-controls="ayuda"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><span>Si quieres utilizar Atajos, di: <b>"Oye Siri, Convertir"</b></span></button>
+  <div class="ayuda" id="ayuda" hidden>
+    <h3>Cómo usar el atajo de Siri</h3>
+    <ol>
+      <li>Di <b>"Oye Siri"</b> y espera a que conteste.</li>
+      <li>Di <b>"Convertir"</b>.</li>
+      <li>Siri pregunta <i>"¿Qué quieres convertir?"</i>. Di la cantidad y la moneda: <b>"1256 bat"</b> o <b>"50 euros"</b>. Si no dices "euros", entiende que son bat.</li>
+      <li>Te contesta y pregunta <i>"¿Algún cambio más?"</i>. Di otra cantidad, por ejemplo <b>"40 euros"</b> o <b>"Sí, 40 euros"</b>.</li>
+      <li>Para terminar, di <b>"ya está"</b>, <b>"nada"</b>, <b>"fin"</b>, <b>"basta"</b> o <b>"termina"</b>, y se despide con <i>"Buen viaje"</i>. Con <b>"no"</b> también termina, pero sin despedirse.</li>
+    </ol>
+    <h4>Consejos</h4>
+    <ul>
+      <li>Contesta sin pausas largas. Siri deja de escuchar a los pocos segundos; si pasa, vuelve a decir "Oye Siri, Convertir".</li>
+      <li>No le preguntes a Siri directamente "¿cuántos son…?". Usa siempre "Convertir", que si no contesta el conversor de Siri y se confunde.</li>
+      <li>Funciona también con el iPhone bloqueado.</li>
+    </ul>
+    <button type="button" class="cerrar" id="cerrarAyuda">CERRAR</button>
+  </div>
 </div></section>
 <script>
 {
@@ -131,6 +155,9 @@ $('swap').addEventListener('click',()=>{eurToThb=!eurToThb;st('dir',eurToThb?'eu
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.dataset.v;conv()}});
 $('m').addEventListener('change',()=>{const v=num($('m').value);margin=v>=0&&v<50?v:0;st('margin',margin);paint()});
 $('upd').addEventListener('click',load);
+const ay=$('ayuda'),sb=$('siriBtn');
+sb.addEventListener('click',()=>{ay.hidden=!ay.hidden;sb.setAttribute('aria-expanded',String(!ay.hidden));if(!ay.hidden)ay.scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('cerrarAyuda').addEventListener('click',()=>{ay.hidden=true;sb.setAttribute('aria-expanded','false');sb.scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('clr').addEventListener('click',()=>{$('q').value='';conv();$('q').focus()});
 paint();load();
 }
